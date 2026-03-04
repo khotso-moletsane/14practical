@@ -44,5 +44,18 @@ public class chainedHash {
         table[i] = newNode;
         size++;
     }
+
+    // Lookup method
+    public String lookup(String key) {
+        int i = hash(key);
+        Node current = table[i];
+
+        while (current != null) {
+            if (current.key.equals(key))
+                return current.value;
+            current = current.next;
+        }
+        return null;
+    }
     
 }
