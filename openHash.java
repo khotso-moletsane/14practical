@@ -46,5 +46,17 @@ public class openHash {
         table[i] = new Node(key, value);
         size++;
     }
-    
+
+    // Lookup method
+    public String lookup(String key) {
+        int i = hash(key);
+
+        while (table[i] != null) {
+            if (!table[i].deleted && table[i].key.equals(key))
+                return table[i].value;
+            i = (i % m) + 1;
+        }
+        return null;
+    }
+
 }
