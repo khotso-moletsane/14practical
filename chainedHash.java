@@ -22,4 +22,27 @@ public class chainedHash {
         size = 0;
     }
 
+    public int hash(String key) {
+        return Math.abs(key.hashCode()) % m + 1;
+    }
+
+    // Insertion method
+    public void insert(String key, String value) {
+        int i = hash(key);
+        Node head = table[i];
+        Node current = head;
+
+        while (current != null) {
+            if (current.key.equals(key)) {
+                current.value = value;
+                return;
+            }
+            current = current.next;
+        }
+        Node newNode = new Node(key, value);
+        newNode.next = head;
+        table[i] = newNode;
+        size++;
+    }
+    
 }
