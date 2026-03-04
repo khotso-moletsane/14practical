@@ -43,4 +43,14 @@ public class Hash Experiment {
             displayTable();
         }
 
+        private static Pair[] generateData() {
+            Pair[] data = new Pair[N];
+            Integer[] keys = new Integer[N];
+            for (int i = 0; i < N; i++) keys[i] = i;
+            Collections.shuffle(Arrays.asList(keys));
+            for (int i = 0; i < N; i++)
+                data[i] = new Pair(String.valueOf(keys[i]), String.valueOf(i + 1));
+            return data;
+        }
+
 }
