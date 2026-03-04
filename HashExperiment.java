@@ -53,4 +53,31 @@ public class Hash Experiment {
             return data;
         }
 
-}
+        private static double[] runOpen(Pair[] data, int n) {
+            openHash ht = new openHash(M_OPEN);
+            long start = System.currentTimeMillis();
+            for (int i = 0; i < n; i++) ht.insert(data[i].key, data[i].value);
+            long t1 = System.currentTimeMillis() - start;
+
+            start = System.currentTimeMillis();
+            for (int i = 0; i < 1000; i++) ht.lookup(data[i].key);
+            long t2 = System.currentTimeMillis() - start;
+
+            return new double[]{t1, t2};
+        }
+
+        private static double[] runChain(Pair[] data, int n) {
+            chainedHash ht = new chainedHash(M_CHAIN);
+            long start = System.currentTimeMillis();
+            for (int i = 0; i < n; i++) ht.insert(data[i].key, data[i].value);
+            long t1 = System.currentTimeMillis() - start;
+
+            start = System.currentTimeMillis();
+            for (int i = 0; i < 1000; i++) ht.lookup(data[i].key);
+            long t2 = System.currentTimeMillis() - start;
+
+            return new double[]{t1, t2};
+        }
+
+
+    }
