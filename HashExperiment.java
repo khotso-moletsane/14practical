@@ -20,4 +20,27 @@ public class Hash Experiment {
         private static double[][] chainIns = new double[LOADS.length][RUNS];
         private static double[][] chainLook = new double[LOADS.length][RUNS];
 
+        public static void main(String[] args) {
+            System.out.println("4 March 2026");
+            System.out.println();
+
+            Pair[] data = generateData();
+
+            for (int i = 0; i < LOADS.length; i++) {
+                int n = (int) Math.min(LOADS[i] * M_OPEN, EXP_SIZE);
+
+                for (int r = 0; r < RUNS; r++) {
+                    double[] o = runOpen(data, n);
+                    openIns[i][r] = o[0];
+                    openLook[i][r] = o[1];
+
+                    double[] c = runChain(data, n);
+                    chainIns[i][r] = c[0];
+                    chainLook[i][r] = c[1];
+                }
+            }
+
+            displayTable();
+        }
+
 }
