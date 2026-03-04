@@ -22,4 +22,29 @@ public class openHash {
         size = 0;
     }
 
+    public boolean isFull() {
+        return size == m;
+    }
+
+    public int hash(String key) {
+        return Math.abs(key.hashCode()) % m + 1;
+    }
+
+    // Insertion method
+    public void insert(String key, String value) {
+        if (isFull())
+            return;
+        int i = hash(key);
+
+        while (table[i] != null && !table[i].deleted) {
+            if (table[i].key.equals(key)) {
+                table[i].value = value;
+                return;
+            }
+            i = (i % m) + 1;
+        }
+        table[i] = new Node(key, value);
+        size++;
+    }
+    
 }
