@@ -57,5 +57,26 @@ public class chainedHash {
         }
         return null;
     }
+
+    // Remove method
+    public String remove(String key) {
+        int i = hash(key);
+        Node current = table[i];
+        Node previous = null;
+
+        while (current != null) {
+            if (current.key.equals(key)) {
+                if (previous == null)
+                    table[i] = current.next;
+                else
+                    previous.next = current.next;
+                size--;
+                return current.value;
+            }
+            previous = current;
+            current = current.next;
+        }
+        return null;
+    }
     
 }
